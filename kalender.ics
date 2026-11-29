@@ -179,16 +179,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-08-di@sanionainvestor.vercel.app
 DTSTAMP:20261208T000000Z
-DTSTART;VALUE=DATE:20261208
-DTEND;VALUE=DATE:20261209
-TRANSP:TRANSPARENT
-SUMMARY:Saniona på DI Investor Summit · Life Science
+DTSTART;TZID=Europe/Stockholm:20261208T150000
+DTEND;TZID=Europe/Stockholm:20261208T152000
+SUMMARY:Saniona presenterar på DI Investor Summit · Life Science
 LOCATION:Stockholm
-DESCRIPTION:Saniona deltar enligt pressmeddelandet 8 oktober 2026.\nhttps:/
- /mfn.se/a/saniona/saniona-to-attend-and-present-at-several-conferences-in-
- 2026
-URL:https://mfn.se/a/saniona/saniona-to-attend-and-present-at-several-confe
- rences-in-2026
+DESCRIPTION:Vd Thomas Feldthus presenterar kl. 15.00 enligt arrangörens pr
+ ogram. Sluttiden är uppskattad.\nhttps://www.sw.bonniernewsevents.se/di-i
+ nvestor-summit-life-science/program
+URL:https://www.sw.bonniernewsevents.se/di-investor-summit-life-science/pro
+ gram
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-16-egm-reg@sanionainvestor.vercel.app
