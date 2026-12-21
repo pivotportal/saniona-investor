@@ -1,0 +1,15 @@
+Uppladdning 21 december 2026: SAN2465 i fas 1
+
+rot/  -> repots rot (ersätt index.html, sitemap.xml, kalender.ics)
+en/   -> repots mapp en/ (ersätt index.html, calendar.ics)
+
+Ändrat (båda språken, med länk till pressmeddelandet 21 dec):
+- Pipeline: SAN2465 står nu i Fas 1 ("Fas 1 pågår · första dos 21 dec").
+- Programkortet: "Fas 1 pågår", ny text om doseringen, Nästa steg = fas 1-resultat före slutet av 2027.
+- Katalysatorer: "SAN2465: första deltagaren doseras i fas 1" flyttad till Genomförda med grön bock.
+- Nyckeltal: "1 eget program i klinisk fas 1" (SAN2668 står näst på tur).
+- Om Saniona: texten om kliniska studier uppdaterad.
+- Pressmeddelanden: ny post 21 dec (syns även i Senaste nytt).
+- Datum: Uppdaterad 21 december 2026, dateModified och sitemap lastmod 2026-12-21.
+
+Kontroller: tillgänglighet 0 fel (ljust, mörkt, engelska), typografi 0 fel, ingen sidledsscroll, kalendern 22 händelser.

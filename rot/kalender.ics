@@ -1,0 +1,315 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Saniona Investor//Calendar//SV
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Saniona Investor: kalender
+X-WR-TIMEZONE:Europe/Stockholm
+X-WR-CALDESC:Oberoende sammanställning av Sanionas kommande datum. Ej inve
+ steringsråd.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Stockholm
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:2026-10-15-redeye@sanionainvestor.vercel.app
+DTSTAMP:20261015T000000Z
+DTSTART;TZID=Europe/Stockholm:20261015T091500
+DTEND;TZID=Europe/Stockholm:20261015T093500
+SUMMARY:Saniona presenterar på Redeyes neurologidag
+LOCATION:Stockholm och online (Redeye)
+DESCRIPTION:VD Thomas Feldthus presenterar Saniona. Eventet pågår 09.10
+ –11.55 och sänds digitalt.\nhttps://www.redeye.se/events/1145293/redeye
+ -theme-neurology-4
+URL:https://www.redeye.se/events/1145293/redeye-theme-neurology-4
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-10-27-egm-registration@sanionainvestor.vercel.app
+DTSTAMP:20261027T000000Z
+DTSTART;VALUE=DATE:20261027
+DTEND;VALUE=DATE:20261028
+TRANSP:TRANSPARENT
+SUMMARY:Saniona: sista dag att anmäla sig till extra bolagsstämman
+DESCRIPTION:Anmälan till stämman 2 november. Aktieägare måste vara regi
+ strerade i aktieboken 23 oktober.\nhttps://mfn.se/a/saniona/kallelse-till-
+ extra-bolagsstamma-i-saniona-ab-1
+URL:https://mfn.se/a/saniona/kallelse-till-extra-bolagsstamma-i-saniona-ab-
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-02-egm@sanionainvestor.vercel.app
+DTSTAMP:20261102T000000Z
+DTSTART;TZID=Europe/Stockholm:20261102T110000
+DTEND;TZID=Europe/Stockholm:20261102T120000
+SUMMARY:Saniona: extra bolagsstämma
+LOCATION:Ascente Law\, Stortorget 23\, Malmö
+DESCRIPTION:Stämman beslutade om bemyndigande för högst cirka 10 % nya a
+ ktier fram till nästa årsstämma. Förslaget om personaloptionsprogram d
+ rogs tillbaka.\nhttps://storage.mfn.se/284cacce-1f83-4f5d-b5f0-446b0eca549
+ 2/bulletin-from-the-saniona-ab-extraordinary-shareholders-meeting-on-novem
+ ber-2-2026.pdf
+URL:https://storage.mfn.se/284cacce-1f83-4f5d-b5f0-446b0eca5492/bulletin-fr
+ om-the-saniona-ab-extraordinary-shareholders-meeting-on-november-2-2026.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-04-biostock@sanionainvestor.vercel.app
+DTSTAMP:20261104T000000Z
+DTSTART;VALUE=DATE:20261104
+DTEND;VALUE=DATE:20261106
+TRANSP:TRANSPARENT
+SUMMARY:Saniona på BioStock Life Science Summit
+LOCATION:Lund
+DESCRIPTION:Saniona deltar enligt pressmeddelandet 8 oktober 2026.\nhttps:/
+ /mfn.se/a/saniona/saniona-to-attend-and-present-at-several-conferences-in-
+ 2026
+URL:https://mfn.se/a/saniona/saniona-to-attend-and-present-at-several-confe
+ rences-in-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-09-bio-europe@sanionainvestor.vercel.app
+DTSTAMP:20261109T000000Z
+DTSTART;VALUE=DATE:20261109
+DTEND;VALUE=DATE:20261112
+TRANSP:TRANSPARENT
+SUMMARY:Saniona på BIO-Europe
+LOCATION:Köln
+DESCRIPTION:Saniona deltar enligt pressmeddelandet 8 oktober 2026.\nhttps:/
+ /mfn.se/a/saniona/saniona-to-attend-and-present-at-several-conferences-in-
+ 2026
+URL:https://mfn.se/a/saniona/saniona-to-attend-and-present-at-several-confe
+ rences-in-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-11-ilae@sanionainvestor.vercel.app
+DTSTAMP:20261111T000000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261114
+TRANSP:TRANSPARENT
+SUMMARY:Saniona på International League Against Epilepsy (ILAE)
+LOCATION:Rom
+DESCRIPTION:Saniona deltar enligt pressmeddelandet 8 oktober 2026.\nhttps:/
+ /mfn.se/a/saniona/saniona-to-attend-and-present-at-several-conferences-in-
+ 2026
+URL:https://mfn.se/a/saniona/saniona-to-attend-and-present-at-several-confe
+ rences-in-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-14-sfn@sanionainvestor.vercel.app
+DTSTAMP:20261114T000000Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261119
+TRANSP:TRANSPARENT
+SUMMARY:Saniona på Society for Neuroscience\, årsmöte
+LOCATION:Washington DC
+DESCRIPTION:Saniona deltar enligt pressmeddelandet 8 oktober 2026.\nhttps:/
+ /mfn.se/a/saniona/saniona-to-attend-and-present-at-several-conferences-in-
+ 2026
+URL:https://mfn.se/a/saniona/saniona-to-attend-and-present-at-several-confe
+ rences-in-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-16-ipeg@sanionainvestor.vercel.app
+DTSTAMP:20261116T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261120
+TRANSP:TRANSPARENT
+SUMMARY:Saniona på International Pharmaco-EEG Society
+LOCATION:Vilnius
+DESCRIPTION:Saniona deltar enligt pressmeddelandet 8 oktober 2026.\nhttps:/
+ /mfn.se/a/saniona/saniona-to-attend-and-present-at-several-conferences-in-
+ 2026
+URL:https://mfn.se/a/saniona/saniona-to-attend-and-present-at-several-confe
+ rences-in-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-24-aktieinfo@sanionainvestor.vercel.app
+DTSTAMP:20261124T000000Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261125
+TRANSP:TRANSPARENT
+SUMMARY:Saniona på Aktieinfo
+LOCATION:Kolding
+DESCRIPTION:Presentationen finns som video (på danska)\, med kapitel och s
+ ammanfattning under Video på sidan.\nhttps://www.youtube.com/watch?v=wJoQ
+ 1O092Mo
+URL:https://www.youtube.com/watch?v=wJoQ1O092Mo
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-11-26-q3-call@sanionainvestor.vercel.app
+DTSTAMP:20261126T000000Z
+DTSTART;TZID=Europe/Stockholm:20261126T150000
+DTEND;TZID=Europe/Stockholm:20261126T154500
+SUMMARY:Q3-presentation med frågestund (webbsändning)
+LOCATION:Online via Redeye
+DESCRIPTION:Vd Thomas Feldthus och CFO Johnny Stilou presenterar kvartalsra
+ pporten\, följt av frågor från investerare som Redeyes analytiker stäl
+ ler. Frågor kan skickas in under sändningen. Repris läggs ut på sanion
+ a.com och redeye.se.\nhttps://www.redeye.se/events/1143633/live-q-saniona-7
+URL:https://www.redeye.se/events/1143633/live-q-saniona-7
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04-aes@sanionainvestor.vercel.app
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261209
+TRANSP:TRANSPARENT
+SUMMARY:Saniona på American Epilepsy Society (AES)
+LOCATION:Denver
+DESCRIPTION:Saniona deltar enligt pressmeddelandet 8 oktober 2026.\nhttps:/
+ /mfn.se/a/saniona/saniona-to-attend-and-present-at-several-conferences-in-
+ 2026
+URL:https://mfn.se/a/saniona/saniona-to-attend-and-present-at-several-confe
+ rences-in-2026
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-08-di@sanionainvestor.vercel.app
+DTSTAMP:20261208T000000Z
+DTSTART;TZID=Europe/Stockholm:20261208T150000
+DTEND;TZID=Europe/Stockholm:20261208T152000
+SUMMARY:Saniona presenterar på DI Investor Summit · Life Science
+LOCATION:Stockholm
+DESCRIPTION:Vd Thomas Feldthus presenterar kl. 15.00 enligt arrangörens pr
+ ogram. Sluttiden är uppskattad.\nhttps://www.sw.bonniernewsevents.se/di-i
+ nvestor-summit-life-science/program
+URL:https://www.sw.bonniernewsevents.se/di-investor-summit-life-science/pro
+ gram
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-16-egm-reg@sanionainvestor.vercel.app
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+TRANSP:TRANSPARENT
+SUMMARY:Sista dag att anmäla sig till extrastämman
+DESCRIPTION:Anmälan till Saniona per post eller e-post (clo@saniona.com). 
+ Den som har förvaltarregistrerade aktier behöver rösträttsregistrera d
+ em hos förvaltaren senast samma dag. Avstämningsdag 14 december.\nhttps:
+ //mfn.se/a/saniona/kallelse-till-extra-bolagsstamma-i-saniona-ab-2
+URL:https://mfn.se/a/saniona/kallelse-till-extra-bolagsstamma-i-saniona-ab-
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-egm@sanionainvestor.vercel.app
+DTSTAMP:20261222T000000Z
+DTSTART;TZID=Europe/Stockholm:20261222T170000
+DTEND;TZID=Europe/Stockholm:20261222T180000
+SUMMARY:Extra bolagsstämma
+LOCATION:Ascente Law\, Stortorget 23\, Malmö
+DESCRIPTION:Beslut om Personaloptionsprogram 2026: högst 2 510 000 persona
+ loptioner (cirka 1\,8 % utspädning)\, lösenpris 120 % av den genomsnittl
+ iga kursen tio handelsdagar före stämman\, intjäning efter tre år. Bes
+ lutet kräver nio tiondelars majoritet. Sluttiden är uppskattad.\nhttps:/
+ /mfn.se/a/saniona/kallelse-till-extra-bolagsstamma-i-saniona-ab-2
+URL:https://mfn.se/a/saniona/kallelse-till-extra-bolagsstamma-i-saniona-ab-
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-25-report@sanionainvestor.vercel.app
+DTSTAMP:20270225T000000Z
+DTSTART;TZID=Europe/Stockholm:20270225T080000
+DTEND;TZID=Europe/Stockholm:20270225T083000
+SUMMARY:Saniona: bokslutskommuniké 2026
+DESCRIPTION:Datum enligt Sanionas finansiella kalender.\nhttps://saniona.co
+ m/investors/financial-calendar/
+URL:https://saniona.com/investors/financial-calendar/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-16-rare-epilepsy-summit@sanionainvestor.vercel.app
+DTSTAMP:20270316T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270319
+TRANSP:TRANSPARENT
+SUMMARY:Saniona talar på Rare Epilepsy & DEE Drug Development Summit
+LOCATION:Boston
+DESCRIPTION:Medicinska chefen Pierandrea Muglia finns med bland talarna. Ko
+ nferensen om läkemedelsutveckling för sällsynta epilepsier och DEE arra
+ ngeras av Hanson Wade på Wyndham Boston Beacon Hill. Tid för Sanionas me
+ dverkan anges inte.\nhttps://rare-epilepsy-drug-development.com/speakers/
+URL:https://rare-epilepsy-drug-development.com/speakers/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-20-nahc@sanionainvestor.vercel.app
+DTSTAMP:20270520T000000Z
+DTSTART;TZID=Europe/Stockholm:20270520T210000
+DTEND;TZID=Europe/Stockholm:20270520T212000
+SUMMARY:Saniona presenterar på Nordic-American Healthcare Conference
+LOCATION:New York (Main Room)
+DESCRIPTION:VD Thomas Feldthus presenterar kl. 15.00–15.20 lokal tid i Ne
+ w York (21.00–21.20 svensk tid). Saniona har även individuella möten o
+ ch gruppmöten med investerare\, tillsammans med CFO Johnny Stilou. Konfer
+ ensen arrangeras av DNB Carnegie och pågår 19–20 maj 2027.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-27-report@sanionainvestor.vercel.app
+DTSTAMP:20270527T000000Z
+DTSTART;TZID=Europe/Stockholm:20270527T080000
+DTEND;TZID=Europe/Stockholm:20270527T083000
+SUMMARY:Saniona: delårsrapport Q1 2027
+DESCRIPTION:Datum enligt Sanionas finansiella kalender.
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-27-agm@sanionainvestor.vercel.app
+DTSTAMP:20270527T000000Z
+DTSTART;TZID=Europe/Stockholm:20270527T163000
+DTEND;TZID=Europe/Stockholm:20270527T180000
+SUMMARY:Årsstämma 2027
+LOCATION:Malmö
+DESCRIPTION:Kl. 16.30 enligt den finansiella kalendern i Q3-rapporten. Valb
+ eredningens pressmeddelande 3 november angav måndag 24 maj\; Q3-rapporten
+  är nyare. Sluttiden är uppskattad.\nhttps://storage.mfn.se/afe05293-1f6
+ 0-40fe-bb17-750818314ccb/saniona-q3-2026-se.pdf
+URL:https://storage.mfn.se/afe05293-1f60-40fe-bb17-750818314ccb/saniona-q3-
+ 2026-se.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-26-report@sanionainvestor.vercel.app
+DTSTAMP:20270826T000000Z
+DTSTART;TZID=Europe/Stockholm:20270826T080000
+DTEND;TZID=Europe/Stockholm:20270826T083000
+SUMMARY:Delårsrapport Q2 2027
+DESCRIPTION:Datum enligt Sanionas finansiella kalender (Q3-rapporten 2026).
+ \nhttps://storage.mfn.se/afe05293-1f60-40fe-bb17-750818314ccb/saniona-q3-2
+ 026-se.pdf
+URL:https://storage.mfn.se/afe05293-1f60-40fe-bb17-750818314ccb/saniona-q3-
+ 2026-se.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-25-report@sanionainvestor.vercel.app
+DTSTAMP:20271125T000000Z
+DTSTART;TZID=Europe/Stockholm:20271125T080000
+DTEND;TZID=Europe/Stockholm:20271125T083000
+SUMMARY:Delårsrapport Q3 2027
+DESCRIPTION:Datum enligt Sanionas finansiella kalender (Q3-rapporten 2026).
+ \nhttps://storage.mfn.se/afe05293-1f60-40fe-bb17-750818314ccb/saniona-q3-2
+ 026-se.pdf
+URL:https://storage.mfn.se/afe05293-1f60-40fe-bb17-750818314ccb/saniona-q3-
+ 2026-se.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-02-24-report@sanionainvestor.vercel.app
+DTSTAMP:20280224T000000Z
+DTSTART;TZID=Europe/Stockholm:20280224T080000
+DTEND;TZID=Europe/Stockholm:20280224T083000
+SUMMARY:Bokslutskommuniké 2027
+DESCRIPTION:Datum enligt Sanionas finansiella kalender (Q3-rapporten 2026).
+ \nhttps://storage.mfn.se/afe05293-1f60-40fe-bb17-750818314ccb/saniona-q3-2
+ 026-se.pdf
+URL:https://storage.mfn.se/afe05293-1f60-40fe-bb17-750818314ccb/saniona-q3-
+ 2026-se.pdf
+END:VEVENT
+END:VCALENDAR
