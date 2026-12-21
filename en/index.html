@@ -2776,15 +2776,38 @@
   }
 
   // ---- "new since your last visit": stored only in this browser (localStorage), no tracking ----
-  const VISIT=(()=>{ let prev=null; try{
+  const VISIT=(()=>{ let prev=null, recent=false; try{
       const now=Date.now(), last=+localStorage.getItem('si:last')||0, sp=+localStorage.getItem('si:prev')||0;
-      if(last){ if(now-last<30*60*1000) prev=sp||null; else { prev=last; localStorage.setItem('si:prev',String(last)); } }
+      if(last){ if(now-last<30*60*1000){ prev=sp||null; recent=true; } else { prev=last; localStorage.setItem('si:prev',String(last)); } }
       localStorage.setItem('si:last',String(now));
-    }catch(e){} return {prev}; })();
-  function isNewIso(iso){
+    }catch(e){} return {prev,recent}; })();
+  // Which items the visitor had already seen at the previous visit is remembered as a list of keys (si:known),
+  // so items published on the same day as the last visit are still flagged as new. Stored only in this browser.
+  const plKey=p=>'pl-'+p.code+'-'+(p.added||'');
+  function allNewsKeys(){ const k=[];
+    DATA.tl.timeline.forEach(it=>k.push(newsKey(it)));
+    DATA.cat.catalysts.forEach(c=>{ if(c.added) k.push(catKey(c)); });
+    DATA.pl.programs.forEach(p=>{ if(p.added) k.push(plKey(p)); });
+    return k; }
+  let KNOWN; // undefined = not read yet, null = no stored list (first visit with this feature)
+  function knownBase(){
+    if(KNOWN!==undefined) return KNOWN; KNOWN=null;
+    try{ const now=Date.now(), recent=VISIT.prev&&VISIT.recent;
+      const stored=localStorage.getItem('si:known'), storedPrev=localStorage.getItem('si:knownPrev');
+      const base=recent?storedPrev:stored;
+      if(base) KNOWN=new Set(JSON.parse(base));
+      if(!recent) localStorage.setItem('si:knownPrev',base||'');
+      localStorage.setItem('si:known',JSON.stringify(allNewsKeys()));
+    }catch(e){ KNOWN=null; }
+    return KNOWN; }
+  function isNewIso(iso,key){
     if(!VISIT.prev||!iso) return false;
+    const d=new Date(iso+'T00:00:00'); if(d>new Date()) return false;
     const d0=new Date(VISIT.prev); d0.setHours(0,0,0,0);
-    return new Date(iso+'T00:00:00')>d0 && new Date(iso+'T00:00:00')<=new Date(); // strictly after the day of the last visit
+    if(d<d0) return false;                       // older than the day of the last visit: never new
+    const base=knownBase();
+    if(base&&key) return !base.has(key);         // same day or later: new unless it was already on the page last time
+    return d>d0 || (!base && d>=d0);             // no stored list yet: include the day of the last visit
   }
   const newBadge=()=>`<span class="new-badge">${lang==='sv'?'Ny':'New'}</span>`;
   // ---- "Nyheter": bell next to the theme toggle; dropdown summarising everything new since the last visit (stored only in this browser) ----
@@ -2793,13 +2816,13 @@
   function catKey(c){ return 'cat-'+slugK(c.t.sv); }
   function collectNews(onlyNew){
     const sv=lang==='sv', out=[];
-    DATA.tl.timeline.forEach(it=>{ const iso=isoDate(it.date.sv); if(onlyNew&&!isNewIso(iso)) return;
+    DATA.tl.timeline.forEach(it=>{ const iso=isoDate(it.date.sv); if(onlyNew&&!isNewIso(iso,newsKey(it))) return;
       const title=it.trade?(sv?`${it.trade.side==='sell'?'Insynsförsäljning':'Insynsköp'}: ${it.trade.person}`:`Insider ${it.trade.side==='sell'?'sale':'purchase'}: ${it.trade.person}`):tr(it.title);
       const sub=it.trade?`${new Intl.NumberFormat(sv?'sv-SE':'en-US').format(it.trade.shares)} ${sv?'aktier':'shares'}`:(it.facts||[]).slice(0,2).map(tr).join(' · ');
       out.push({kind:'tl',iso,when:tr(it.date),type:it.trade?'insider':it.type,label:tr(TL_TYPE[it.trade?'insider':it.type]||TL_TYPE.company),title,sub,href:it.href,nk:newsKey(it),key:it.key}); });
-    DATA.cat.catalysts.forEach(c=>{ if(onlyNew&&!isNewIso(c.added)) return; if(!onlyNew) return;
+    DATA.cat.catalysts.forEach(c=>{ if(onlyNew&&!isNewIso(c.added,catKey(c))) return; if(!onlyNew) return;
       out.push({kind:'cat',iso:c.added,when:tr(c.when),type:'cat',label:sv?'Ny katalysator':'New catalyst',title:tr(c.t),sub:'',href:c.srcHref,nk:catKey(c),key:c.key}); });
-    DATA.pl.programs.forEach(p=>{ if(onlyNew&&!isNewIso(p.added)) return; if(!onlyNew) return;
+    DATA.pl.programs.forEach(p=>{ if(onlyNew&&!isNewIso(p.added,plKey(p))) return; if(!onlyNew) return;
       out.push({kind:'pl',iso:p.added,when:'',type:'pipeline',label:sv?'Pipeline':'Pipeline',title:`${p.code}: ${tr(p.status)}`,sub:tr(p.ind),href:'',nk:'pl-'+p.key,key:p.key}); });
     out.sort((x,y)=>(y.iso||'').localeCompare(x.iso||''));
     if(!onlyNew) return out;
@@ -2845,7 +2868,7 @@
     const items=DATA.tl.timeline.filter(it=>it.type!=='insider').slice(0,3);
     const rows=items.map((it,i)=>{ const iso=isoDate(it.date.sv);
       return `<li class="lt-row"><time datetime="${iso}">${ltDate(iso)}</time><span class="lt-dot" style="background:${progColor(it.key)}" aria-hidden="true"></span>`+
-        `<button type="button" class="lt-t" data-lt="${i}">${tr(it.title)}</button>${isNewIso(iso)?newBadge():''}</li>`; }).join('');
+        `<button type="button" class="lt-t" data-lt="${i}">${tr(it.title)}</button>${isNewIso(iso,newsKey(it))?newBadge():''}</li>`; }).join('');
     const today=new Date().toISOString().slice(0,10);
     const nx=calEvents().find(e=>(e.endDate||e.date)>=today);
     const next=nx?`<div class="lt-next"><span class="lt-k">${sv?'Nästa':'Next'}</span><time datetime="${nx.date}">${ltDate(nx.date)}</time>`+
@@ -2968,7 +2991,7 @@
     if(e.target.closest('.nw-x')){ newsOpen(false); document.getElementById('newsBtn').focus(); return; }
     const ok=e.target.closest('.su-ok'); if(ok){ suMark([ok.dataset.su]); renderNews(); newsOpen(true); return; }
     const sg=e.target.closest('.su-go'); if(sg){ suMark([sg.dataset.su]); newsOpen(false); setTimeout(renderNews,0); return; }
-    if(e.target.closest('.nw-read')){ suMark(suUnseen().map(u=>u.id)); try{ localStorage.setItem('si:prev',String(Date.now())); }catch(_){} VISIT.prev=Date.now(); render(); newsOpen(true); return; }
+    if(e.target.closest('.nw-read')){ suMark(suUnseen().map(u=>u.id)); try{ localStorage.setItem('si:prev',String(Date.now())); const k=JSON.stringify(allNewsKeys()); localStorage.setItem('si:known',k); localStorage.setItem('si:knownPrev',k); KNOWN=new Set(JSON.parse(k)); }catch(_){} VISIT.prev=Date.now(); render(); newsOpen(true); return; }
     if(!pan.hidden&&!e.target.closest('#newsPanel')) newsOpen(false);
   });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const pan=document.getElementById('newsPanel'); if(pan&&!pan.hidden){ newsOpen(false); document.getElementById('newsBtn').focus(); } } });
@@ -3197,13 +3220,13 @@
         const rows=list.map(e=>{const t=e.trade;
           return `<a class="tlx-trade" href="${e.href}" target="_blank" rel="noopener"><span class="who"><span class="nm">${t.person}</span> <span class="rl">${tr(t.role)}${t.via?`, via ${t.via}`:''}</span></span><span class="amt">${t.side==='sell'?(lang==='sv'?'Sålde ':'Sold '):''}${nf.format(t.shares)} ${lang==='sv'?'st':'sh'} · ${lang==='sv'?price(t.price)+' kr':'SEK '+price(t.price)} <span class="ar">↗</span></span></a>`;}).join('');
         html+=`<div class="tlx-item" data-i="${idx}" data-nk="${list.map(newsKey).join(' ')}">${icon('insider')}<div class="tlx-card">
-          <div class="tlx-meta">${range}<span class="dot">·</span><span>${tr(TL_TYPE.insider)}</span><span class="tlx-tag">${cnt}</span>${list.some(e=>isNewIso(isoDate(e.date.sv)))?newBadge():''}</div>
+          <div class="tlx-meta">${range}<span class="dot">·</span><span>${tr(TL_TYPE.insider)}</span><span class="tlx-tag">${cnt}</span>${list.some(e=>isNewIso(isoDate(e.date.sv),newsKey(e)))?newBadge():''}</div>
           <div class="tlx-title">${title}</div><div class="tlx-trades">${rows}</div></div></div>`;
         return;
       }
       const facts=(it.facts||[]).map(f=>`<span class="tlx-fact">${tr(f)}</span>`).join('');
       html+=`<div class="tlx-item" data-i="${idx}" data-nk="${newsKey(it)}">${icon(it.type)}<div class="tlx-card">
-        <div class="tlx-meta">${timeTag(it.date)}<span class="dot">·</span><span>${tr(TL_TYPE[it.type]||TL_TYPE.company)}</span>${it.period?`<span class="tlx-tag">${tr(it.period)}</span>`:''}${chip(it.key)}${isNewIso(isoDate(it.date.sv))?newBadge():''}</div>
+        <div class="tlx-meta">${timeTag(it.date)}<span class="dot">·</span><span>${tr(TL_TYPE[it.type]||TL_TYPE.company)}</span>${it.period?`<span class="tlx-tag">${tr(it.period)}</span>`:''}${chip(it.key)}${isNewIso(isoDate(it.date.sv),newsKey(it))?newBadge():''}</div>
         <div class="tlx-title">${tr(it.title)}</div>
         ${facts?`<div class="tlx-facts">${facts}</div>`:''}
         ${it.href?`${srcLine(it.href,srcName(it.href),`${srcText(it.href)}: ${String(tr(it.title))}`,'tlx-src')}`:''}
@@ -3259,7 +3282,7 @@
       chips.push(`<span class="cat-chip ${tagCls}">${tagTxt}</span>`);
       if(c.crit) chips.push(`<span class="cat-chip crit" style="--cat-c:${col};background:${col}">${tr(L.critLbl)}</span>`);
       if(c.mile) chips.push(`<span class="cat-chip mile">${tr(c.mile)}</span>`);
-      if(isNewIso(c.added)) chips.push(newBadge());
+      if(isNewIso(c.added,catKey(c))) chips.push(newBadge());
       const src = c.src ? (c.srcHref
         ? `${srcLine(c.srcHref,tr(c.src),`${tr(L.source)}: ${tr(c.src)} (${String(tr(c.t))})`,'cat-src')}`
         : `<span class="cat-src no">${tr(L.source)}: ${tr(c.src)}</span>`) : '';
@@ -3496,7 +3519,7 @@
       const metric=c.metricV?`<div class="pl-metric"><span class="m-v">${typeof c.metricV==='string'?c.metricV:tr(c.metricV)}</span><span class="m-l">${tr(c.metricL)}</span></div>`:'';
       html+=`<div class="pl-item${open?' open':''}" data-key="${p.key}" style="--c:${col};--on:${onC}">
         <h4 class="pl-h hx"><button type="button" class="pl-row" id="plb-${p.key}" aria-expanded="${open}" aria-controls="plp-${p.key}">
-          <span class="pl-rowhead"><span class="pl-dot"></span><span class="pl-name"><span class="pl-code">${p.code}</span>${isNewIso(p.added)?' '+newBadge():''} <span class="pl-ind">${tr(p.ind)}</span></span><span class="pl-chev" aria-hidden="true"></span></span>
+          <span class="pl-rowhead"><span class="pl-dot"></span><span class="pl-name"><span class="pl-code">${p.code}</span>${isNewIso(p.added,plKey(p))?' '+newBadge():''} <span class="pl-ind">${tr(p.ind)}</span></span><span class="pl-chev" aria-hidden="true"></span></span>
           <span class="pl-track" style="grid-template-columns:repeat(${phases.length},1fr)">${cells}</span>
           <span class="pl-status">${tr(p.status)}</span>
         </button></h4>
